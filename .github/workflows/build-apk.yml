@@ -30,6 +30,9 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
+      - name: Accept Android licenses
+        run: yes | sdkmanager --licenses
+
       - name: Install Android SDK components
         run: |
           sdkmanager --install "platform-tools"
@@ -40,7 +43,6 @@ jobs:
 
       - name: Show project files
         run: |
-          echo "Checking Android project..."
           ls -la
           ls -la android
 
@@ -49,13 +51,12 @@ jobs:
 
       - name: Build Debug APK
         working-directory: android
-        run: |
-          ./gradlew assembleDebug --stacktrace
+        run: ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: QUAKE-3-MOBILE-APK
-          path: android/app/build/outputs/apk/debug/*.apk
+          path: android/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 7
