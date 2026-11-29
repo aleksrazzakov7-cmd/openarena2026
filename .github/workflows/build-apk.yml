@@ -1,5 +1,4 @@
 
-
 name: Build QUAKE 3 MOBILE APK
 
 on:
@@ -24,7 +23,7 @@ jobs:
 
       - name: Download SDL2
         run: |
-          rm -rf external/SDL2
+          mkdir -p external
           git clone --depth 1 --branch release-2.32.8 https://github.com/libsdl-org/SDL.git external/SDL2
           test -f external/SDL2/CMakeLists.txt
 
@@ -35,8 +34,9 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
         with:
+          packages: ''
           accept-android-sdk-licenses: false
 
       - name: Accept Android licenses
